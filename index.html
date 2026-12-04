@@ -111,6 +111,13 @@
   .codeblock { background: #0b0e12; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font: 13px/1.6 var(--mono); color: #c8d2de; overflow: auto; }
   .demo-frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
   .demo-frame video { display: block; width: 100%; height: auto; }
+  .baseline { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .baseline table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .baseline th, .baseline td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  .baseline th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .baseline td:last-child { text-align: right; font-family: var(--mono); color: var(--accent-2); }
+  .baseline tr:last-child td { border-bottom: 0; }
+  .baseline .note-row td { color: var(--muted); font-size: 13px; text-align: left; font-family: inherit; }
   @media (max-width: 900px) {
     .hero, .split, .offer { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr 1fr; }
@@ -251,7 +258,7 @@ SHA256      788ee48a42f0698244eac7ad2b6311e9
          powershell -enc SQBFAFgA
 
 ## Evidence integrity
-Report body SHA-256: 526cf032…0dd778cf
+Report body SHA-256: 75d4e04c…ede73524
 Engine: Aegis RE 1.0.73, rules v1</pre>
       </div>
     </div>
@@ -268,6 +275,29 @@ Engine: Aegis RE 1.0.73, rules v1</pre>
       <div class="card persona"><span class="num">MALWARE</span><h3>Malware analysts</h3><p>Get a repeatable first pass on a new sample, with hashes and evidence ready before the deep dive.</p></div>
       <div class="card persona"><span class="num">IR</span><h3>Incident responders</h3><p>Triage an unknown binary on a compromised host or an isolated laptop, then attach the report to the case file.</p></div>
       <div class="card persona"><span class="num">LAB</span><h3>Air-gapped labs</h3><p>Use a local model and local tools. No cloud account, no data-sharing agreement, no sample-upload policy exception.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>Calibration, not a black box</h2>
+        <p>Clean Windows binaries score low; the synthetic fixture scores 61. These are review priorities, not malware verdicts.</p>
+      </div>
+    </div>
+    <div class="baseline">
+      <table>
+        <thead><tr><th>Sample</th><th>Score / 100</th></tr></thead>
+        <tbody>
+          <tr><td><code>where.exe</code></td><td>0</td></tr>
+          <tr><td><code>notepad.exe</code></td><td>0</td></tr>
+          <tr><td><code>node.exe</code></td><td>10</td></tr>
+          <tr><td><code>cmd.exe</code></td><td>8</td></tr>
+          <tr><td><code>kernel32.dll</code> (system DLL)</td><td>10</td></tr>
+          <tr><td>Synthetic <code>suspicious-demo.exe</code></td><td>61</td></tr>
+          <tr class="note-row"><td colspan="2">Own exports/imports, API-set names, and common Microsoft schema/CRL URLs are excluded from string scoring. Signature presence is not verification. Rule weights are in the JSON <code>scoreBreakdown</code>.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
