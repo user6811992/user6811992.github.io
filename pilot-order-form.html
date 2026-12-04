@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aegis RE pilot order form</title>
+<style>
+  @page { size: Letter; margin: 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111827; font: 9.5pt/1.4 "Segoe UI", Arial, sans-serif; }
+  .page { max-width: 7.5in; margin: 0 auto; padding: 0.1in 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #111827; padding-bottom: 8px; }
+  .brand { font-size: 16pt; font-weight: 800; letter-spacing: .08em; }
+  .brand span { color: #b45309; }
+  .head .right { text-align: right; font-size: 8.5pt; color: #4b5563; }
+  h1 { font-size: 17pt; margin: 12px 0 2px; }
+  .sub { color: #4b5563; font-size: 9pt; margin: 0 0 10px; }
+  h2 { font-size: 10.5pt; margin: 12px 0 4px; border-bottom: 1px solid #d1d5db; padding-bottom: 2px; }
+  p { margin: 3px 0 5px; }
+  ul { margin: 3px 0 5px; padding-left: 16px; }
+  li { margin: 1.5px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9pt; }
+  th, td { border: 1px solid #d1d5db; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; font-size: 8pt; text-transform: uppercase; letter-spacing: .05em; }
+  .fill { display: inline-block; min-width: 180px; border-bottom: 1px solid #111827; height: 13px; }
+  .fill.wide { min-width: 320px; }
+  .fill.short { min-width: 100px; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; margin: 3px 0; }
+  .row > div { flex: 1; min-width: 210px; }
+  .small { font-size: 8pt; color: #4b5563; }
+  .sig { display: flex; gap: 24px; margin-top: 18px; }
+  .sig > div { flex: 1; border-top: 1px solid #111827; padding-top: 4px; font-size: 8.5pt; }
+  .check { font-size: 8.5pt; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div class="brand"><span>AR</span> AEGIS RE</div>
+    <div class="right">AegisAi &middot; pilot@getaegisre.com<br>getaegisre.com &middot; Order form v1.0</div>
+  </div>
+
+  <h1>Pilot order form</h1>
+  <p class="sub">This order form incorporates the Aegis RE Terms of Use at getaegisre.com/terms.html. Complete, sign, and return with a purchase order if required.</p>
+
+  <h2>1. Parties</h2>
+  <div class="row">
+    <div><strong>Customer legal name</strong><br><span class="fill wide"></span></div>
+    <div><strong>Date</strong><br><span class="fill short"></span></div>
+  </div>
+  <div class="row">
+    <div><strong>Customer address</strong><br><span class="fill wide"></span><br><span class="fill wide"></span></div>
+    <div><strong>Billing contact / email</strong><br><span class="fill wide"></span></div>
+  </div>
+  <div class="row">
+    <div><strong>Purchase order number</strong><br><span class="fill"></span></div>
+    <div><strong>Technical contact</strong><br><span class="fill wide"></span></div>
+  </div>
+  <p><strong>Provider:</strong> AegisAi (&ldquo;Aegis RE&rdquo;), pilot@getaegisre.com.</p>
+
+  <h2>2. Pilot scope</h2>
+  <table>
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Seats and term</td><td>Up to 10 analyst seats for 2 weeks.</td></tr>
+    <tr><td>Delivery</td><td>Remote-guided install on one Windows 10/11 analysis machine, or an offline kit for an isolated lab.</td></tr>
+    <tr><td>Samples</td><td>3&ndash;5 samples the Customer is authorised to analyse. Samples remain on the Customer&rsquo;s machine.</td></tr>
+    <tr><td>Workflows</td><td>Static triage and optional agent-assisted deep dive.</td></tr>
+    <tr><td>Deliverables</td><td>Markdown report + JSON evidence bundle, report template, 60-minute handover, one follow-up session.</td></tr>
+    <tr><td>Proposed start</td><td><span class="fill"></span></td></tr>
+  </table>
+
+  <h2>3. Fees and payment</h2>
+  <table>
+    <tr><th>Item</th><th>Amount</th></tr>
+    <tr><td>Pilot fee (10 seats / 2 weeks)</td><td>$2,500 USD, one-time</td></tr>
+    <tr><td>Pilot credit toward annual support</td><td>&minus;$2,500 USD</td></tr>
+    <tr><td>Annual support and updates (optional, after pilot)</td><td>$5,000/year for up to 10 analysts; first year $2,500 after credit</td></tr>
+    <tr><td>Additional seats</td><td>$400/seat/year; 20+ analysts is a custom quote</td></tr>
+  </table>
+  <p class="small">Payment by Stripe card link or invoice. Invoice terms: due on receipt unless stated otherwise in the purchase order. Fees are exclusive of taxes. The pilot credit applies only if the Customer continues to the annual plan within 30 days of handover.</p>
+
+  <h2>4. Customer responsibilities</h2>
+  <ul>
+    <li>Confirm in writing that the Customer is authorised to analyse each sample.</li>
+    <li>Provide a supported Windows machine and Node.js 22.13+ for the pilot.</li>
+    <li>Run hostile samples in an isolated VM or dedicated analysis machine.</li>
+    <li>Keep samples on the Customer&rsquo;s machine; do not send them to AegisAi.</li>
+    <li>Provide a technical contact and a decision maker for the handover.</li>
+  </ul>
+
+  <h2>5. Data and security</h2>
+  <p>The triage engine reads the sample locally. It does not execute, unpack, emulate, or sandbox the sample, and it makes no network calls or telemetry. Reports and evidence are written to local disk. AegisAi does not receive the samples. The parser is bounded but is not a sandbox; no wall-clock timeout is imposed. The Customer is responsible for running hostile files in an isolated environment. See getaegisre.com/security.html.</p>
+
+  <h2>6. Intellectual property</h2>
+  <p>The AegisAi Harness code is MIT-licensed. The Aegis RE name, logo, site content, and pre-existing templates are owned by AegisAi and are not licensed under MIT. The Customer owns its samples, reports, and evidence generated from its samples, subject to the MIT licence for the code. The Customer may use delivered report templates for its internal casework.</p>
+
+  <h2>7. Confidentiality</h2>
+  <p>Each party will protect the other&rsquo;s confidential information with reasonable care and use it only for the pilot. AegisAi does not receive samples. If the Customer shares a report for support, it will redact customer names, internal paths, and unrelated personal data.</p>
+
+  <h2>8. Warranty and limitation of liability</h2>
+  <p>The software and services are provided &ldquo;as is&rdquo;. Static indicators are review priorities, not a malware verdict; AegisAi does not warrant detection or completeness. To the maximum extent permitted by law, AegisAi&rsquo;s aggregate liability is limited to the fees paid for this pilot. Neither party is liable for indirect, incidental, special, consequential, or punitive damages. Nothing limits liability that cannot be limited by law.</p>
+
+  <h2>9. Term, termination, and refunds</h2>
+  <p>The pilot begins on the proposed start date and ends two weeks later unless extended in writing. Either party may terminate for a material breach with written notice. Refunds follow getaegisre.com/refunds.html: full refund if cancelled at least 24 hours before install, or if AegisAi cannot complete the install or produce a usable report; after successful handover the pilot fee is non-refundable.</p>
+
+  <h2>10. Governing law and signatures</h2>
+  <div class="row">
+    <div><strong>Governing law</strong><br><span class="fill wide"></span></div>
+    <div><strong>Venue</strong><br><span class="fill wide"></span></div>
+  </div>
+  <p class="small">If left blank, the laws applicable to the AegisAi operator&rsquo;s principal place of business apply, without regard to conflict-of-law rules.</p>
+  <div class="sig">
+    <div><strong>Customer signature</strong><br><br>Name / title:<br>Date:</div>
+    <div><strong>AegisAi signature</strong><br><br>Name / title:<br>Date:</div>
+  </div>
+  <p class="small" style="margin-top:14px;">Questions: pilot@getaegisre.com. This form is a template; complete it for the specific engagement.</p>
+</div>
+</body>
+</html>

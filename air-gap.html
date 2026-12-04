@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air-gapped install runbook — Aegis RE</title>
+<meta name="description" content="Offline Aegis RE install and update runbook for isolated labs, with hash verification and no remote access.">
+<link rel="canonical" href="https://getaegisre.com/air-gap.html">
+<link rel="stylesheet" href="./trust.css">
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><span>AR</span> AEGIS RE</a>
+  <div class="links">
+    <a href="./">Home</a>
+    <a href="./terms.html">Terms</a>
+    <a href="./privacy.html">Privacy</a>
+    <a href="./security.html">Security</a>
+    <a href="./refunds.html">Refunds</a>
+    <a href="./air-gap.html" aria-current="page">Air-gap</a>
+  </div>
+</nav>
+<main>
+  <h1>Air-gapped install runbook</h1>
+  <p class="meta">Last updated 4 December 2026 &middot; No remote access into the isolated network</p>
+
+  <p>There are two delivery modes. A connected lab gets a remote-guided install: you run the installer while sharing a screen, and we answer questions. An isolated lab gets an offline kit transferred through your approved media. We do not remote into an air-gapped network, and the product does not need network access to triage.</p>
+
+  <table>
+    <thead><tr><th>Mode</th><th>How it works</th></tr></thead>
+    <tbody>
+      <tr><td>Connected lab</td><td>30&ndash;45 minute screen share. You run the installer; we guide. The installer may download the pinned source tag.</td></tr>
+      <tr><td>Isolated lab</td><td>You receive the release zip, its SHA-256, the installer script, and this runbook. You transfer them on approved media and run everything locally.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Kit contents</h2>
+  <ul>
+    <li><code>aegisai-harness-&lt;version&gt;.zip</code> &mdash; pinned source release</li>
+    <li><code>install-aegis-re.ps1</code> &mdash; pilot installer</li>
+    <li>The SHA-256 of the zip, sent separately from the zip</li>
+    <li>A Node.js 22.13+ offline installer and its checksum, if the machine does not already have Node</li>
+    <li>This runbook and the pilot order form</li>
+  </ul>
+
+  <h2>Prerequisites</h2>
+  <ul>
+    <li>Windows 10 or 11, x64, on an isolated analysis VM or dedicated machine</li>
+    <li>Node.js 22.13 or newer (<code>node -v</code>)</li>
+    <li>An account with permission to install per-user software under <code>%LOCALAPPDATA%</code></li>
+    <li>3&ndash;5 samples you are authorised to analyse, already on the machine</li>
+    <li>No internet path is required for triage</li>
+  </ul>
+
+  <h2>Transfer and verify</h2>
+  <ol>
+    <li>On a connected machine, download the release zip through your normal approval process.</li>
+    <li>Compute its SHA-256 and compare it with the value sent separately. Do not use a hash that arrived in the same email as the zip.</li>
+    <li>Copy the zip, script, and Node installer to approved media. Scan the media under your policy.</li>
+    <li>On the isolated machine, verify the zip before extracting:
+      <pre><code>Get-FileHash .\aegisai-harness-&lt;version&gt;.zip -Algorithm SHA256</code></pre>
+    </li>
+  </ol>
+
+  <h2>Install</h2>
+  <p>From the folder containing the zip and script:</p>
+  <pre><code>powershell -ExecutionPolicy Bypass -File .\install-aegis-re.ps1 `
+  -ZipPath .\aegisai-harness-&lt;version&gt;.zip `
+  -Sha256 &lt;sha256&gt;</code></pre>
+  <p>The installer checks Node, verifies the zip hash, extracts the pinned source, copies the triage files, runs a self-test on a local Windows binary, and creates <code>aegis-triage.cmd</code>. It installs under <code>%LOCALAPPDATA%\AegisRE</code>, makes no PATH changes, and does not require admin rights.</p>
+  <p>If Windows SmartScreen warns, confirm the file source and hash before running. The installer is currently unsigned.</p>
+
+  <h2>Run a sample</h2>
+  <pre><code>aegis-triage.cmd C:\path\to\authorized-sample.exe</code></pre>
+  <p>Reports and JSON evidence are written to <code>data\re-evidence</code> under the install directory. The sample is read locally; it is never uploaded or executed.</p>
+
+  <h2>Verify the evidence</h2>
+  <p>Newer builds include the standalone verifier:</p>
+  <pre><code>node bin\aegis-re.js verify data\re-evidence\&lt;name&gt;.json --report data\re-evidence\&lt;name&gt;.md</code></pre>
+  <p>If the build predates the verifier, compare the input SHA-256 and the report-body SHA-256 manually against the JSON bundle. The verifier proves integrity, not correctness.</p>
+
+  <h2>Updates</h2>
+  <ol>
+    <li>Receive the new release zip and a separately sent SHA-256 through approved media.</li>
+    <li>Verify the hash on the isolated machine.</li>
+    <li>Back up <code>data\re-evidence</code>.</li>
+    <li>Run the installer with the new zip and hash. The installer replaces the source and keeps the data directory.</li>
+    <li>Run the self-test and one known sample. Record the version.</li>
+  </ol>
+  <p>There is no online update check and no telemetry. If an update cannot be transferred, the installed version keeps working.</p>
+
+  <h2>Support boundary</h2>
+  <p>Support is by email and, if you have a connected machine outside the isolated network, a screen share. We do not request remote access to the isolated network, and we do not ask for samples. See <a href="./security.html">Security and disclosure</a>.</p>
+
+  <div class="note"><p>Run hostile samples in a dedicated VM. The parser is bounded but is not a sandbox, and no wall-clock timeout is imposed. See the <a href="./security.html">security page</a> for the limits.</p></div>
+</main>
+<footer>
+  <div class="brandline">AEGIS RE&trade; &middot; offline static triage with evidence</div>
+  <div>&copy; 2026 AegisAi. The AegisAi Harness code is MIT-licensed; the Aegis RE name, logo, and site content are not.</div>
+  <div class="links">
+    <a href="./">Home</a>
+    <a href="./terms.html">Terms</a>
+    <a href="./privacy.html">Privacy</a>
+    <a href="./security.html">Security</a>
+    <a href="./refunds.html">Refunds</a>
+    <a href="./air-gap.html">Air-gap</a>
+  </div>
+</footer>
+</div>
+</body>
+</html>

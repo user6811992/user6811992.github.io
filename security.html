@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and disclosure — Aegis RE</title>
+<meta name="description" content="Aegis RE security model, parser limits, sample handling, and vulnerability disclosure contact.">
+<link rel="canonical" href="https://getaegisre.com/security.html">
+<link rel="stylesheet" href="./trust.css">
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><span>AR</span> AEGIS RE</a>
+  <div class="links">
+    <a href="./">Home</a>
+    <a href="./terms.html">Terms</a>
+    <a href="./privacy.html">Privacy</a>
+    <a href="./security.html" aria-current="page">Security</a>
+    <a href="./refunds.html">Refunds</a>
+    <a href="./air-gap.html">Air-gap</a>
+  </div>
+</nav>
+<main>
+  <h1>Security and disclosure</h1>
+  <p class="meta">Last updated 4 December 2026 &middot; Contact: <a href="mailto:pilot@getaegisre.com?subject=Security%20report">pilot@getaegisre.com</a></p>
+
+  <h2>Security model</h2>
+  <ul>
+    <li>The triage engine reads the file; it does not execute, unpack, emulate, or sandbox it.</li>
+    <li>The triage engine makes no network calls and sends no telemetry.</li>
+    <li>Reports and JSON evidence are written to local disk.</li>
+    <li>The pilot can run on an isolated machine. No remote access is required for the product; online pilots are remote-guided screen shares, and air-gapped labs use the offline kit.</li>
+    <li>Payment data is handled by Stripe. We do not receive full card numbers.</li>
+  </ul>
+
+  <h2>Evidence integrity</h2>
+  <p>Each bundle contains input hashes, the score breakdown, and a SHA-256 of the report body. The <code>aegis-re verify</code> command recomputes the report hash, checks the hash declared in the report, checks input hashes when the sample is present, and recomputes the score from the rule weights. The verifier proves integrity, not correctness: it does not prove the analysis is right or the file is benign.</p>
+  <p>Embedded Authenticode signatures are detected, not cryptographically verified. Signature presence is context, not trust. A signed binary can still be malicious.</p>
+
+  <h2>Parser limits</h2>
+  <p>Executable parsers consume hostile input. This build rejects files over 256 MB, caps PE sections at 512, caps section entropy scans at 64 MB, scans at most the first 64 MB for strings, and caps import/string counts. There is no wall-clock timeout. Run hostile samples in a dedicated, isolated VM; do not treat the parser as a sandbox.</p>
+
+  <h2>Sample handling</h2>
+  <p>Do not send samples to AegisAi. Keep them on your machine. During a pilot, you run the installer and triage locally while sharing a screen. If you need support with a report, send the report or a redacted excerpt, not the sample. Remove customer names, internal paths, and unrelated personal data.</p>
+
+  <h2>Air-gapped labs</h2>
+  <p>For an isolated lab we provide an offline kit (release zip, SHA-256, installer script, and runbook). Your team transfers it through your approved media, verifies the hash, and runs it on the isolated machine. We do not remote into an air-gapped network. See the <a href="./air-gap.html">air-gapped install runbook</a>.</p>
+
+  <h2>Vulnerability disclosure</h2>
+  <p>Please report suspected vulnerabilities to <a href="mailto:pilot@getaegisre.com?subject=Security%20report">pilot@getaegisre.com</a> with the subject &ldquo;Security report&rdquo;. Include the affected version, a description, reproduction steps, and any proof-of-concept. Do not include live malware; use a synthetic or truncated sample.</p>
+  <ul>
+    <li>We aim to acknowledge within three business days and to give a remediation plan or status update within ten business days.</li>
+    <li>There is no bug bounty at this stage.</li>
+    <li>We will coordinate disclosure. Please give us reasonable time before publishing details.</li>
+    <li>Good-faith research that avoids privacy violations, data destruction, and service disruption is welcome. Do not test against systems or data you do not own or have permission to test.</li>
+  </ul>
+
+  <h2>Supported versions</h2>
+  <p>Security fixes are applied to the current release and the next planned release. Older versions may not receive fixes. The pilot includes installation and configuration support, not a 24/7 incident response service.</p>
+
+  <p>Machine-readable contact: <a href="./.well-known/security.txt">security.txt</a>.</p>
+</main>
+<footer>
+  <div class="brandline">AEGIS RE&trade; &middot; offline static triage with evidence</div>
+  <div>&copy; 2026 AegisAi. The AegisAi Harness code is MIT-licensed; the Aegis RE name, logo, and site content are not.</div>
+  <div class="links">
+    <a href="./">Home</a>
+    <a href="./terms.html">Terms</a>
+    <a href="./privacy.html">Privacy</a>
+    <a href="./security.html">Security</a>
+    <a href="./refunds.html">Refunds</a>
+    <a href="./air-gap.html">Air-gap</a>
+  </div>
+</footer>
+</div>
+</body>
+</html>

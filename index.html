@@ -107,6 +107,9 @@
   details p { color: var(--muted); margin: 12px 0 0; font-size: 14px; }
   footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: #6f7c8c; font-size: 13px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer .legal-line { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 12px; font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer .legal-line a { color: #6f7c8c; }
+  footer .legal-line a:hover { color: var(--text); }
   code { font-family: var(--mono); font-size: .92em; background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 4px; }
   .codeblock { background: #0b0e12; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font: 13px/1.6 var(--mono); color: #c8d2de; overflow: auto; }
   .demo-frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
@@ -313,6 +316,7 @@ Engine: Aegis RE 1.0.73, rules v1</pre>
         </div>
         <p class="fine">Private email: <a href="mailto:pilot@getaegisre.com?subject=Aegis%20RE%20pilot">pilot@getaegisre.com</a>. Card payment via Stripe, <a href="https://cal.com/getaegisre/15min" target="_blank" rel="noopener">book a 15-minute demo</a>, or request an invoice. No public issue required.</p>
         <p class="fine"><a href="./pilot-overview.pdf">Download the one-page pilot &amp; security overview (PDF)</a></p>
+        <p class="fine">Procurement: <a href="./pilot-order-form.pdf">pilot order form (PDF)</a> · <a href="./security.html">security &amp; disclosure</a> · <a href="./air-gap.html">air-gapped install</a>.</p>
         <p class="fine"><b>Annual support and updates:</b> $5,000/year for up to 10 analysts. The $2,500 pilot fee is credited, so the first year is $2,500. Additional seats are $400/year; 20+ analysts is a custom quote.</p>
       </div>
       <div class="offer-right">
@@ -342,6 +346,7 @@ Engine: Aegis RE 1.0.73, rules v1</pre>
       <details><summary>What does the annual support and updates plan include?</summary><p>Packaged updates to the triage engine and rules, the offline installer/update bundle, report-template updates, and email support for up to 10 analysts. Custom integrations, on-site work, dynamic analysis, and SLA are separate.</p></details>
       <details><summary>Can I just download it from GitHub?</summary><p>Yes. The harness and triage engine are MIT-licensed and public, and there is no license key or activation check. The pilot and annual support plan are for teams that want a supported Windows install, the report/evidence template, packaged updates, and a vendor to call. If you have the time to self-host, the source is there.</p></details>
       <details><summary>Why not use an online sandbox?</summary><p>If your policy, customer, or lab forbids uploading samples, an online sandbox is not an option. Aegis RE is for that constraint. If uploading is allowed, use the sandbox too — they answer different questions.</p></details>
+      <details><summary>Can you install in an air-gapped lab?</summary><p>Yes. A connected lab gets a remote-guided install; an isolated lab gets an offline kit (release zip, SHA-256, installer, and runbook). Your team transfers it through approved media and runs it locally. We do not remote into an air-gapped network. <a href="./air-gap.html">Read the air-gap runbook</a>.</p></details>
       <details><summary>What formats are supported?</summary><p>PE (EXE/DLL/SYS), ELF, and Mach-O, with the deepest structural parsing on PE. Documents, archives, scripts, and APKs are out of scope for this build.</p></details>
     </div>
   </section>
@@ -350,7 +355,7 @@ Engine: Aegis RE 1.0.73, rules v1</pre>
 <footer>
   <div class="wrap">
     <div>
-      <strong style="color: var(--text);">Aegis RE</strong> · offline static triage with evidence<br>
+      <strong style="color: var(--text);">Aegis RE&trade;</strong> · offline static triage with evidence<br>
       Built on the MIT-licensed AegisAi Harness. Prior-art attribution is maintained in the project ledger.
     </div>
     <div style="text-align:right;">
@@ -361,6 +366,10 @@ Engine: Aegis RE 1.0.73, rules v1</pre>
       <a href="https://buy.stripe.com/5kQ8wOdjo3RKbIB4mDenS00">Reserve pilot</a> ·
       <a href="mailto:pilot@getaegisre.com?subject=Aegis%20RE%20pilot">Email the pilot lead</a>
     </div>
+  </div>
+  <div class="wrap legal-line">
+    <span>&copy; 2026 AegisAi. Aegis RE&trade; is a trademark of AegisAi. The AegisAi Harness code is MIT-licensed; the name, logo, and site content are not.</span>
+    <span><a href="./terms.html">Terms</a> · <a href="./privacy.html">Privacy</a> · <a href="./security.html">Security</a> · <a href="./refunds.html">Refunds</a> · <a href="./air-gap.html">Air-gap</a> · <a href="./pilot-order-form.pdf">Order form</a></span>
   </div>
 </footer>
 </body>
